@@ -34,7 +34,6 @@
       justify-content: space-between;
       align-items: center;
     }
-
     .nav-btn {
       background: rgba(255,255,255,0.15);
       border: none;
@@ -47,7 +46,6 @@
       transition: background 0.2s;
     }
     .nav-btn:hover { background: rgba(255,255,255,0.28); }
-
     .month-title { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.3px; }
 
     /* ── Counters ── */
@@ -55,7 +53,7 @@
 
     .counter-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
@@ -65,7 +63,6 @@
       padding: 14px 10px;
       text-align: center;
       border: 1.5px solid #e2e8f0;
-      transition: border-color 0.2s;
     }
     .counter-card .val {
       font-size: 1.9rem;
@@ -80,16 +77,89 @@
       text-transform: uppercase;
       letter-spacing: 0.6px;
     }
-    .counter-card.c-remote { border-color: #bfdbfe; }
-    .counter-card.c-remote .val { color: #1d4ed8; }
-    .counter-card.c-pub { border-color: #fde68a; }
-    .counter-card.c-pub .val { color: #b45309; }
-    .counter-card.c-pers { border-color: #bbf7d0; }
-    .counter-card.c-pers .val { color: #15803d; }
+    .counter-card.c-remote  { border-color: #bfdbfe; }
+    .counter-card.c-remote .val  { color: #1d4ed8; }
+    .counter-card.c-onsite  { border-color: #d8b4fe; }
+    .counter-card.c-onsite .val  { color: #6b21a8; }
+    .counter-card.c-pub     { border-color: #fde68a; }
+    .counter-card.c-pub .val     { color: #b45309; }
+    .counter-card.c-pers    { border-color: #bbf7d0; }
+    .counter-card.c-pers .val    { color: #15803d; }
 
-    /* ── Progress bar ── */
+    /* ── Mandatory days setting row ── */
+    .mandatory-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #faf5ff;
+      border-radius: 10px;
+      margin-top: 12px;
+      border: 1.5px solid #e9d5ff;
+    }
+    .mandatory-row label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #6b21a8;
+    }
+    .spin-wrap { display: flex; align-items: center; gap: 10px; }
+    .spin-btn {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #d8b4fe;
+      background: white;
+      color: #6b21a8;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+      line-height: 1;
+    }
+    .spin-btn:hover { background: #f3e8ff; }
+    .spin-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .spin-val {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #6b21a8;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    /* ── Reset ── */
+    .reset-btn {
+      background: none; border: 1.5px solid #fca5a5;
+      color: #ef4444; border-radius: 8px;
+      padding: 5px 12px; font-size: 0.75rem; font-weight: 600;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .reset-btn:hover { background: #fef2f2; }
+
+    .confirm-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+      margin-top: 10px;
+      background: #fef2f2; border: 1.5px solid #fca5a5;
+      border-radius: 10px; padding: 10px 14px;
+      font-size: 0.78rem; color: #991b1b;
+    }
+    .confirm-yes {
+      background: #dc2626; color: white; border: none;
+      border-radius: 7px; padding: 6px 14px;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .confirm-yes:hover { background: #b91c1c; }
+    .confirm-no {
+      background: white; color: #64748b;
+      border: 1.5px solid #e2e8f0; border-radius: 7px;
+      padding: 6px 14px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .confirm-no:hover { background: #f8fafc; }
+
+    /* ── Progress bars ── */
     .progress-wrap { padding: 16px 24px 0; }
-
     .progress-meta {
       display: flex;
       justify-content: space-between;
@@ -99,23 +169,12 @@
       color: #475569;
       font-weight: 500;
     }
-    .progress-meta .remaining { font-weight: 700; transition: color 0.3s; }
-
-    .progress-track {
-      height: 9px;
-      background: #e2e8f0;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      border-radius: 99px;
-      transition: width 0.45s ease, background-color 0.3s;
-    }
+    .progress-meta .right { font-weight: 700; transition: color 0.3s; }
+    .progress-track { height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .progress-fill  { height: 100%; border-radius: 99px; transition: width 0.45s ease, background-color 0.3s; }
 
     /* ── Calendar ── */
     .calendar { padding: 16px 24px 20px; }
-
     .weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -130,13 +189,11 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
-
     .days {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 3px;
     }
-
     .day {
       aspect-ratio: 1;
       border-radius: 9px;
@@ -155,18 +212,18 @@
       box-shadow: 0 6px 14px rgba(0,0,0,0.12);
       z-index: 1;
     }
-    .day.empty { visibility: hidden; cursor: default; }
+    .day.empty   { visibility: hidden; cursor: default; }
     .day.weekend { background: #f8fafc; color: #cbd5e1; cursor: default; }
-    .day.normal { background: #f8fafc; color: #334155; }
+    .day.normal  { background: #f8fafc; color: #334155; }
     .day.normal:hover { background: #f1f5f9; }
-    .day.remote { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
-    .day.public-holiday { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .day.remote           { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .day.on-site          { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+    .day.public-holiday   { background: #fef3c7; color: #92400e; border-color: #fde68a; }
     .day.personal-holiday { background: #dcfce7; color: #14532d; border-color: #bbf7d0; }
     .day.today:not(.weekend) {
       border-color: #6366f1 !important;
       box-shadow: 0 0 0 3px rgba(99,102,241,0.25);
     }
-
     .day-num { font-size: 0.82rem; font-weight: 700; line-height: 1; }
     .day-ico { font-size: 0.7rem; line-height: 1; margin-top: 2px; }
 
@@ -179,34 +236,26 @@
       border-top: 1px solid #f1f5f9;
     }
     .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      color: #64748b;
-      font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; color: #64748b; font-weight: 500;
     }
     .dot {
       width: 12px; height: 12px;
-      border-radius: 4px;
-      border: 1.5px solid;
-      flex-shrink: 0;
+      border-radius: 4px; border: 1.5px solid; flex-shrink: 0;
     }
-    .dot.remote        { background: #dbeafe; border-color: #bfdbfe; }
-    .dot.public-holiday  { background: #fef3c7; border-color: #fde68a; }
-    .dot.personal-holiday{ background: #dcfce7; border-color: #bbf7d0; }
-    .dot.weekend       { background: #f8fafc; border-color: #e2e8f0; }
-    .dot.today         { background: white; border-color: #6366f1; box-shadow: 0 0 0 2px rgba(99,102,241,0.25); }
+    .dot.remote           { background: #dbeafe; border-color: #bfdbfe; }
+    .dot.on-site          { background: #f3e8ff; border-color: #d8b4fe; }
+    .dot.public-holiday   { background: #fef3c7; border-color: #fde68a; }
+    .dot.personal-holiday { background: #dcfce7; border-color: #bbf7d0; }
+    .dot.weekend          { background: #f8fafc; border-color: #e2e8f0; }
+    .dot.today            { background: white;   border-color: #6366f1; box-shadow: 0 0 0 2px rgba(99,102,241,0.25); }
 
     /* ── Modal ── */
     .overlay {
       position: fixed; inset: 0;
       background: rgba(15,23,42,0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      padding: 16px;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 200; padding: 16px;
     }
     .modal {
       background: white;
@@ -220,28 +269,15 @@
       from { transform: scale(0.92); opacity: 0; }
       to   { transform: scale(1);    opacity: 1; }
     }
-
-    .modal-date {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-    .modal-status {
-      font-size: 0.76rem;
-      color: #64748b;
-      margin-bottom: 16px;
-      min-height: 18px;
-    }
+    .modal-date   { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .modal-status { font-size: 0.76rem; color: #64748b; margin-bottom: 16px; min-height: 18px; }
 
     .act-btn {
       width: 100%;
       padding: 11px 16px;
-      border: none;
-      border-radius: 10px;
+      border: none; border-radius: 10px;
       cursor: pointer;
-      font-size: 0.875rem;
-      font-weight: 600;
+      font-size: 0.875rem; font-weight: 600;
       margin-bottom: 8px;
       display: flex; align-items: center; gap: 10px;
       transition: opacity 0.15s, transform 0.1s;
@@ -250,14 +286,14 @@
     .act-btn:hover:not(:disabled) { opacity: 0.82; transform: scale(1.01); }
     .act-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .act-btn small { font-size: 0.68rem; opacity: 0.75; margin-left: auto; }
+    .act-btn.remote           { background: #dbeafe; color: #1e40af; }
+    .act-btn.on-site          { background: #f3e8ff; color: #6b21a8; }
+    .act-btn.public-holiday   { background: #fef3c7; color: #92400e; }
+    .act-btn.personal-holiday { background: #dcfce7; color: #14532d; }
+    .act-btn.clear            { background: #fee2e2; color: #b91c1c; }
+    .act-btn.cancel           { background: #f1f5f9; color: #64748b; }
 
-    .act-btn.remote          { background: #dbeafe; color: #1e40af; }
-    .act-btn.public-holiday  { background: #fef3c7; color: #92400e; }
-    .act-btn.personal-holiday{ background: #dcfce7; color: #14532d; }
-    .act-btn.clear           { background: #fee2e2; color: #b91c1c; }
-    .act-btn.cancel          { background: #f1f5f9; color: #64748b; }
-
-    /* ── Fade transition ── */
+    /* ── Transitions ── */
     .fade-enter-active, .fade-leave-active { transition: opacity 0.18s; }
     .fade-enter-from, .fade-leave-to { opacity: 0; }
 
@@ -266,19 +302,17 @@
       position: fixed;
       top: 20px; left: 50%;
       transform: translateX(-50%) translateY(-90px);
-      background: #1e293b;
-      color: white;
+      background: #1e293b; color: white;
       padding: 11px 22px;
       border-radius: 99px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.85rem; font-weight: 600;
       z-index: 300;
       transition: transform 0.3s ease;
-      white-space: nowrap;
-      pointer-events: none;
+      white-space: nowrap; pointer-events: none;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
     .toast.warn { background: #b91c1c; }
+    .toast.good { background: #15803d; }
   </style>
 </head>
 <body>
@@ -286,19 +320,23 @@
   <div class="app">
     <div class="card">
 
-      <!-- Header / Month nav -->
+      <!-- Header -->
       <div class="header">
         <button class="nav-btn" @click="prevMonth">&#8249;</button>
         <div class="month-title">{{ monthTitle }}</div>
         <button class="nav-btn" @click="nextMonth">&#8250;</button>
       </div>
 
-      <!-- Counters -->
+      <!-- Counters (2×2) -->
       <div class="section">
         <div class="counter-grid">
           <div class="counter-card c-remote">
-            <div class="val">{{ remoteDaysUsed }}<span style="font-size:1rem;font-weight:500;color:#94a3b8"> / {{ MAX_REMOTE }}</span></div>
+            <div class="val">{{ remoteDaysUsed }}<span style="font-size:1rem;font-weight:500;color:#94a3b8"> / {{ allowedRemoteDays }}</span></div>
             <div class="lbl">Remote Used</div>
+          </div>
+          <div class="counter-card c-onsite">
+            <div class="val">{{ onSiteCount }}<span style="font-size:1rem;font-weight:500;color:#94a3b8"> / {{ mandatoryOfficeDays }}</span></div>
+            <div class="lbl">On-site Present</div>
           </div>
           <div class="counter-card c-pub">
             <div class="val">{{ publicCount }}</div>
@@ -309,22 +347,59 @@
             <div class="lbl">Personal Days Off</div>
           </div>
         </div>
+
+        <!-- Mandatory days setting -->
+        <div class="mandatory-row">
+          <label>Max remote days / month</label>
+          <div class="spin-wrap">
+            <button class="spin-btn" @click="decAllowedRemote" :disabled="allowedRemoteDays <= 0">−</button>
+            <span class="spin-val">{{ allowedRemoteDays }}</span>
+            <button class="spin-btn" @click="incAllowedRemote" :disabled="allowedRemoteDays >= workingDaysInMonth">+</button>
+          </div>
+        </div>
+
+        <!-- Reset -->
+        <div v-if="!resetConfirm" style="text-align:right; margin-top:10px;">
+          <button class="reset-btn" @click="resetConfirm = true">↺ Reset month</button>
+        </div>
+        <div v-else class="confirm-row">
+          <span>Clear all data for <strong>{{ monthTitle }}</strong>?</span>
+          <div style="display:flex; gap:8px;">
+            <button class="confirm-yes" @click="resetMonth">Yes, clear</button>
+            <button class="confirm-no"  @click="resetConfirm = false">Cancel</button>
+          </div>
+        </div>
       </div>
 
-      <!-- Progress bar -->
+      <!-- Remote quota progress -->
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span>Monthly remote quota</span>
-          <span class="remaining" :style="{ color: barColor }">
+          <span>Remote quota</span>
+          <span class="right" :style="{ color: remoteBarColor }">
             {{ remoteDaysRemaining }} day{{ remoteDaysRemaining !== 1 ? 's' : '' }} left
           </span>
         </div>
         <div class="progress-track">
-          <div class="progress-fill" :style="{ width: barPct + '%', backgroundColor: barColor }"></div>
+          <div class="progress-fill" :style="{ width: remoteBarPct + '%', backgroundColor: remoteBarColor }"></div>
         </div>
       </div>
 
-      <!-- Calendar grid -->
+      <!-- On-site mandatory progress -->
+      <div class="progress-wrap" style="padding-bottom: 4px;">
+        <div class="progress-meta">
+          <span>On-site mandatory <small style="color:#94a3b8">({{ workingDaysInMonth }} working days)</small></span>
+          <span class="right" :style="{ color: onSiteBarColor }">
+            <template v-if="mandatoryOfficeDays === 0">No on-site required ✓</template>
+            <template v-else-if="onSiteCount >= mandatoryOfficeDays">Target met ✓</template>
+            <template v-else>{{ onSiteRemaining }} day{{ onSiteRemaining !== 1 ? 's' : '' }} still needed</template>
+          </span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" :style="{ width: onSiteBarPct + '%', backgroundColor: onSiteBarColor }"></div>
+        </div>
+      </div>
+
+      <!-- Calendar -->
       <div class="calendar">
         <div class="weekdays">
           <div v-for="d in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']" :key="d" class="weekday">{{ d }}</div>
@@ -345,16 +420,17 @@
       <!-- Legend -->
       <div class="legend">
         <div class="legend-item"><div class="dot remote"></div> Remote</div>
+        <div class="legend-item"><div class="dot on-site"></div> On-site</div>
         <div class="legend-item"><div class="dot public-holiday"></div> Public holiday</div>
         <div class="legend-item"><div class="dot personal-holiday"></div> Personal day off</div>
         <div class="legend-item"><div class="dot weekend"></div> Weekend</div>
         <div class="legend-item"><div class="dot today"></div> Today</div>
       </div>
 
-    </div><!-- /card -->
-  </div><!-- /app -->
+    </div>
+  </div>
 
-  <!-- Modal -->
+  <!-- Day modal -->
   <transition name="fade">
     <div v-if="picked" class="overlay" @click.self="closeModal">
       <div class="modal">
@@ -369,6 +445,10 @@
           :disabled="remoteDaysRemaining <= 0 && picked.type !== 'remote'">
           💻 Remote Day
           <small v-if="remoteDaysRemaining <= 0 && picked.type !== 'remote'">limit reached</small>
+        </button>
+
+        <button class="act-btn on-site" @click="setType('on-site')">
+          🏢 On-site (Present)
         </button>
 
         <button class="act-btn public-holiday" @click="setType('public-holiday')">
@@ -389,24 +469,25 @@
   </transition>
 
   <!-- Toast -->
-  <div :class="['toast', { show: toastShow, warn: toastWarn }]">{{ toastMsg }}</div>
+  <div :class="['toast', { show: toastShow, warn: toastWarn, good: toastGood }]">{{ toastMsg }}</div>
 
-</div><!-- /#app -->
+</div>
 
 <script>
 const { createApp, ref, computed } = Vue;
 
-const MAX_REMOTE = 10;
-const STORE_KEY  = 'remote-tracker-v1';
+const STORE_KEY    = 'remote-tracker-v1';
+const REMOTE_KEY   = 'remote-tracker-allowed';
 
 const ICONS = {
   'remote':           '💻',
+  'on-site':          '🏢',
   'public-holiday':   '🎉',
   'personal-holiday': '🌴',
 };
-
 const TYPE_LABELS = {
   'remote':           'Remote Day 💻',
+  'on-site':          'On-site (Present) 🏢',
   'public-holiday':   'Public Holiday 🎉',
   'personal-holiday': 'Personal Day Off 🌴',
 };
@@ -414,12 +495,13 @@ const TYPE_LABELS = {
 createApp({
   setup() {
     const todayRef = new Date();
-
     const year  = ref(todayRef.getFullYear());
-    const month = ref(todayRef.getMonth());   // 0-indexed
-    const picked    = ref(null);
+    const month = ref(todayRef.getMonth());
+    const picked       = ref(null);
+    const resetConfirm = ref(false);
     const toastShow = ref(false);
     const toastWarn = ref(false);
+    const toastGood = ref(false);
     const toastMsg  = ref('');
     let toastTimer  = null;
 
@@ -430,31 +512,68 @@ createApp({
     };
     const store = ref(loadStore());
 
-    const mKey = computed(() =>
-      `${year.value}-${String(month.value + 1).padStart(2, '0')}`
-    );
+    const loadAllowedRemote = () => {
+      const v = parseInt(localStorage.getItem(REMOTE_KEY), 10);
+      return isNaN(v) ? 10 : v;
+    };
+    const allowedRemoteDays = ref(loadAllowedRemote());
+
+    const mKey  = computed(() => `${year.value}-${String(month.value + 1).padStart(2, '0')}`);
     const mData = computed(() => store.value[mKey.value] || {});
 
     const persist = (newStore) => {
       store.value = newStore;
       localStorage.setItem(STORE_KEY, JSON.stringify(newStore));
     };
+    const saveAllowedRemote = (v) => {
+      allowedRemoteDays.value = v;
+      localStorage.setItem(REMOTE_KEY, String(v));
+    };
 
     const toKey = (d) =>
       `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 
-    /* ── Computed stats ── */
-    const remoteDaysUsed    = computed(() => Object.values(mData.value).filter(v => v === 'remote').length);
-    const remoteDaysRemaining = computed(() => Math.max(0, MAX_REMOTE - remoteDaysUsed.value));
-    const publicCount       = computed(() => Object.values(mData.value).filter(v => v === 'public-holiday').length);
-    const personalCount     = computed(() => Object.values(mData.value).filter(v => v === 'personal-holiday').length);
+    /* ── Stats ── */
+    const remoteDaysUsed      = computed(() => Object.values(mData.value).filter(v => v === 'remote').length);
+    const remoteDaysRemaining = computed(() => Math.max(0, allowedRemoteDays.value - remoteDaysUsed.value));
+    const onSiteCount         = computed(() => Object.values(mData.value).filter(v => v === 'on-site').length);
+    const publicCount         = computed(() => Object.values(mData.value).filter(v => v === 'public-holiday').length);
+    const personalCount       = computed(() => Object.values(mData.value).filter(v => v === 'personal-holiday').length);
 
-    const barPct   = computed(() => (remoteDaysUsed.value / MAX_REMOTE) * 100);
-    const barColor = computed(() => {
-      const p = barPct.value;
+    /* Total Mon–Fri days in the current month */
+    const workingDaysInMonth = computed(() => {
+      const last = new Date(year.value, month.value + 1, 0).getDate();
+      let count = 0;
+      for (let d = 1; d <= last; d++) {
+        const dow = new Date(year.value, month.value, d).getDay();
+        if (dow !== 0 && dow !== 6) count++;
+      }
+      return count;
+    });
+
+    /* Auto-calculated: working days minus holidays minus allowed remote */
+    const mandatoryOfficeDays = computed(() =>
+      Math.max(0, workingDaysInMonth.value - publicCount.value - personalCount.value - allowedRemoteDays.value)
+    );
+
+    const onSiteRemaining = computed(() => Math.max(0, mandatoryOfficeDays.value - onSiteCount.value));
+
+    /* Remote bar: fills red as limit is consumed */
+    const remoteBarPct   = computed(() => (remoteDaysUsed.value / allowedRemoteDays.value) * 100);
+    const remoteBarColor = computed(() => {
+      const p = remoteBarPct.value;
       if (p >= 100) return '#dc2626';
       if (p >= 70)  return '#f59e0b';
       return '#22c55e';
+    });
+
+    /* On-site bar: purple progress, green when target met */
+    const onSiteBarPct   = computed(() =>
+      mandatoryOfficeDays.value === 0 ? 100 : Math.min(100, (onSiteCount.value / mandatoryOfficeDays.value) * 100)
+    );
+    const onSiteBarColor = computed(() => {
+      if (mandatoryOfficeDays.value === 0 || onSiteCount.value >= mandatoryOfficeDays.value) return '#22c55e';
+      return onSiteBarPct.value >= 50 ? '#8b5cf6' : '#f59e0b';
     });
 
     const monthTitle = computed(() =>
@@ -462,34 +581,26 @@ createApp({
         .toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
     );
 
-    /* ── Calendar days ── */
+    /* ── Calendar ── */
     const calendarDays = computed(() => {
       const firstDay = new Date(year.value, month.value, 1);
       const lastDate  = new Date(year.value, month.value + 1, 0).getDate();
-
-      // Mon=0 … Sun=6
       let startDow = firstDay.getDay();
       startDow = startDow === 0 ? 6 : startDow - 1;
-
       const days = [];
-
       for (let i = 0; i < startDow; i++)
         days.push({ date: null, cls: 'empty', num: '', ico: '', isWeekend: false, isToday: false, type: null });
-
       for (let d = 1; d <= lastDate; d++) {
-        const date     = new Date(year.value, month.value, d);
-        const dow      = date.getDay();
+        const date      = new Date(year.value, month.value, d);
+        const dow       = date.getDay();
         const isWeekend = dow === 0 || dow === 6;
-        const isToday  = date.toDateString() === todayRef.toDateString();
-        const type     = isWeekend ? null : (mData.value[toKey(date)] || null);
+        const isToday   = date.toDateString() === todayRef.toDateString();
+        const type      = isWeekend ? null : (mData.value[toKey(date)] || null);
         days.push({
-          date,
-          cls:       isWeekend ? 'weekend' : (type || 'normal'),
-          num:       String(d),
-          ico:       type ? (ICONS[type] || '') : '',
-          isWeekend,
-          isToday,
-          type,
+          date, isWeekend, isToday, type,
+          cls: isWeekend ? 'weekend' : (type || 'normal'),
+          num: String(d),
+          ico: type ? (ICONS[type] || '') : '',
         });
       }
       return days;
@@ -497,12 +608,24 @@ createApp({
 
     /* ── Navigation ── */
     const prevMonth = () => {
-      if (month.value === 0) { month.value = 11; year.value--; }
-      else month.value--;
+      resetConfirm.value = false;
+      if (month.value === 0) { month.value = 11; year.value--; } else month.value--;
     };
     const nextMonth = () => {
-      if (month.value === 11) { month.value = 0; year.value++; }
-      else month.value++;
+      resetConfirm.value = false;
+      if (month.value === 11) { month.value = 0; year.value++; } else month.value++;
+    };
+
+    /* ── Remote days spinner ── */
+    const incAllowedRemote = () => { if (allowedRemoteDays.value < workingDaysInMonth.value) saveAllowedRemote(allowedRemoteDays.value + 1); };
+    const decAllowedRemote = () => { if (allowedRemoteDays.value > 0) saveAllowedRemote(allowedRemoteDays.value - 1); };
+
+    const resetMonth = () => {
+      const newStore = JSON.parse(JSON.stringify(store.value));
+      delete newStore[mKey.value];
+      persist(newStore);
+      resetConfirm.value = false;
+      showToast(`↺ ${monthTitle.value} cleared`, '');
     };
 
     /* ── Modal ── */
@@ -514,41 +637,43 @@ createApp({
       const key      = toKey(picked.value.date);
       const newStore = JSON.parse(JSON.stringify(store.value));
       if (!newStore[mKey.value]) newStore[mKey.value] = {};
-      if (type === null) {
-        delete newStore[mKey.value][key];
-      } else {
-        newStore[mKey.value][key] = type;
-      }
+      if (type === null) { delete newStore[mKey.value][key]; }
+      else               { newStore[mKey.value][key] = type; }
       persist(newStore);
       closeModal();
 
-      // Notify after save so computed values are fresh
       if (type === 'remote') {
         const left = remoteDaysRemaining.value;
-        if (left === 0)      showToast('🚫 Remote limit reached — no days left this month!', true);
-        else if (left <= 2)  showToast(`⚠️  Only ${left} remote day${left > 1 ? 's' : ''} remaining this month!`, true);
+        if (left === 0)     showToast('🚫 No remote days left this month!', 'warn');
+        else if (left <= 2) showToast(`⚠️  Only ${left} remote day${left > 1 ? 's' : ''} remaining!`, 'warn');
+      }
+      if (type === 'on-site' && onSiteRemaining.value === 0) {
+        showToast('✅ Mandatory office target met!', 'good');
       }
     };
 
     /* ── Toast ── */
-    const showToast = (msg, warn = false) => {
+    const showToast = (msg, kind = '') => {
       toastMsg.value  = msg;
-      toastWarn.value = warn;
+      toastWarn.value = kind === 'warn';
+      toastGood.value = kind === 'good';
       toastShow.value = true;
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => { toastShow.value = false; }, 3200);
     };
 
-    /* ── Helpers ── */
     const fmtDate   = (d) => d?.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' }) || '';
     const typeLabel = (t) => TYPE_LABELS[t] || t;
 
     return {
-      year, month, picked, toastShow, toastWarn, toastMsg,
-      remoteDaysUsed, remoteDaysRemaining, publicCount, personalCount,
-      barPct, barColor, monthTitle, calendarDays, MAX_REMOTE,
-      prevMonth, nextMonth, openModal, closeModal, setType,
-      fmtDate, typeLabel,
+      year, month, picked, toastShow, toastWarn, toastGood, toastMsg,
+      remoteDaysUsed, remoteDaysRemaining, onSiteCount, onSiteRemaining,
+      workingDaysInMonth, mandatoryOfficeDays, allowedRemoteDays,
+      publicCount, personalCount,
+      remoteBarPct, remoteBarColor, onSiteBarPct, onSiteBarColor,
+      monthTitle, calendarDays,
+      prevMonth, nextMonth, incAllowedRemote, decAllowedRemote, resetMonth, resetConfirm,
+      openModal, closeModal, setType, fmtDate, typeLabel,
     };
   }
 }).mount('#app');
